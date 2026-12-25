@@ -1,0 +1,112 @@
+{
+  "dataset_version": "2026.12-golden-v1",
+  "seed": 20261225,
+  "scenarios": 6,
+  "scenarios_passed": 6,
+  "task_success_rate": 1.0,
+  "constraint_satisfaction_rate": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "policy_coverage_rate": 1.0,
+  "checks": {
+    "destinations": 6,
+    "budget": 6,
+    "unknowns": 6,
+    "min_options": 6,
+    "grounded": 6,
+    "budget_respected": 6,
+    "accessibility": 6,
+    "policy_covered": 6
+  },
+  "per_scenario": [
+    {
+      "id": "GS-01",
+      "checks": {
+        "destinations": true,
+        "budget": true,
+        "unknowns": true,
+        "min_options": true,
+        "grounded": true,
+        "budget_respected": true,
+        "accessibility": true,
+        "policy_covered": true
+      },
+      "candidates": 6,
+      "violations": 5
+    },
+    {
+      "id": "GS-02",
+      "checks": {
+        "destinations": true,
+        "budget": true,
+        "unknowns": true,
+        "min_options": true,
+        "grounded": true,
+        "budget_respected": true,
+        "accessibility": true,
+        "policy_covered": true
+      },
+      "candidates": 4,
+      "violations": 4
+    },
+    {
+      "id": "GS-03",
+      "checks": {
+        "destinations": true,
+        "budget": true,
+        "unknowns": true,
+        "min_options": true,
+        "grounded": true,
+        "budget_respected": true,
+        "accessibility": true,
+        "policy_covered": true
+      },
+      "candidates": 0,
+      "violations": 0
+    },
+    {
+      "id": "GS-04",
+      "checks": {
+        "destinations": true,
+        "budget": true,
+        "unknowns": true,
+        "min_options": true,
+        "grounded": true,
+        "budget_respected": true,
+        "accessibility": true,
+        "policy_covered": true
+      },
+      "candidates": 5,
+      "violations": 4
+    },
+    {
+      "id": "GS-05",
+      "checks": {
+        "destinations": true,
+        "budget": true,
+        "unknowns": true,
+        "min_options": true,
+        "grounded": true,
+        "budget_respected": true,
+        "accessibility": true,
+        "policy_covered": true
+      },
+      "candidates": 6,
+      "violations": 1
+    },
+    {
+      "id": "GS-06",
+      "checks": {
+        "destinations": true,
+        "budget": true,
+        "unknowns": true,
+        "min_options": true,
+        "grounded": true,
+        "budget_respected": true,
+        "accessibility": true,
+        "policy_covered": true
+      },
+      "candidates": 5,
+      "violations": 5
+    }
+  ]
+}

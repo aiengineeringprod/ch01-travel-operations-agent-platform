@@ -1,0 +1,72 @@
+# CI for the Travel Operations Agent Platform. Runs the same commands as docs/test-report.md.
+# NOT RUN in this repository's build environment: it has never executed on GitHub Actions. Verify before relying on it.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-and-mcp:
+    runs-on: ubuntu-24.04
+    env:
+      POSTGRES_PASSWORD: ci-only-password-not-a-secret
+      JWT_SECRET: ci-only-secret-not-used-in-production-0123456789
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy CI environment
+        run: cp .env.example .env && sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=${POSTGRES_PASSWORD}/" .env
+      - name: Start the stack
+        run: docker compose up -d --build --wait
+      - name: Backend tests (all layers)
+        run: docker compose run --rm api pytest -q -p no:cacheprovider
+      - name: MCP tests
+        run: docker compose run --rm --no-deps mcp pytest mcp_server/tests -q
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose logs --tail 80
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v
+
+  backend-lint-and-audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.17.8 pip-audit==2.10.1
+      - run: ruff check backend mcp_server scripts
+      # The lock's last line names this project by local path; pip-audit cannot resolve it, so it is removed first.
+      - run: grep -v "file:///app" backend/requirements.lock > audit-input.lock && pip-audit -r audit-input.lock --progress-spinner off
+
+  frontend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  infrastructure:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Bicep (no deployment)
+        run: |
+          curl -sLo bicep https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64
+          chmod +x bicep && ./bicep build deploy/azure/main.bicep --stdout > /dev/null

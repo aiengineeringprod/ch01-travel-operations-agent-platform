@@ -1,0 +1,287 @@
+[
+  {
+    "offer_key": "LIS-FLT-001",
+    "kind": "flight",
+    "supplier": "SkyLine Sandbox",
+    "supplier_ref": "SL-LIS-100",
+    "label": "Direct flight Lisbon (LIS) return, economy",
+    "location": "Lisbon",
+    "price_minor": 48900,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "citation": "supplier:SkyLine Sandbox / fare snapshot 2026-12-24",
+    "attributes": {
+      "refundable": false,
+      "stops": 0
+    }
+  },
+  {
+    "offer_key": "LIS-FLT-002",
+    "kind": "flight",
+    "supplier": "AtlasAir Sandbox",
+    "supplier_ref": "AA-LIS-220",
+    "label": "One-stop flight Lisbon return, flexible fare",
+    "location": "Lisbon",
+    "price_minor": 71500,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "citation": "supplier:AtlasAir Sandbox / fare snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true,
+      "stops": 1
+    }
+  },
+  {
+    "offer_key": "LIS-FLT-003",
+    "kind": "flight",
+    "supplier": "SkyLine Sandbox",
+    "supplier_ref": "SL-LIS-101",
+    "label": "Premium direct Lisbon return",
+    "location": "Lisbon",
+    "price_minor": 128000,
+    "currency": "EUR",
+    "observed_at": "2026-12-10T08:00:00Z",
+    "citation": "supplier:SkyLine Sandbox / fare snapshot 2026-12-10",
+    "attributes": {
+      "refundable": true,
+      "stops": 0
+    }
+  },
+  {
+    "offer_key": "LIS-HTL-001",
+    "kind": "hotel",
+    "supplier": "Harbour Stays Sandbox",
+    "supplier_ref": "HS-LIS-HTL-7",
+    "label": "Alfama boutique hotel, 4 nights",
+    "location": "Lisbon",
+    "price_minor": 52000,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T09:00:00Z",
+    "citation": "supplier:Harbour Stays Sandbox / rate snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true,
+      "step_free_access": true
+    }
+  },
+  {
+    "offer_key": "LIS-HTL-002",
+    "kind": "hotel",
+    "supplier": "Harbour Stays Sandbox",
+    "supplier_ref": "TIMEOUT-HS-LIS-9",
+    "label": "Baixa business hotel, 4 nights (sandbox timeout scenario)",
+    "location": "Lisbon",
+    "price_minor": 38800,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T09:00:00Z",
+    "citation": "supplier:Harbour Stays Sandbox / rate snapshot 2026-12-24",
+    "attributes": {
+      "refundable": false,
+      "step_free_access": false
+    }
+  },
+  {
+    "offer_key": "LIS-HTL-003",
+    "kind": "hotel",
+    "supplier": "Tagus Rooms Sandbox",
+    "supplier_ref": "SOLDOUT-TR-LIS-3",
+    "label": "Riverside suite, 4 nights (sold-out scenario)",
+    "location": "Lisbon",
+    "price_minor": 91000,
+    "currency": "EUR",
+    "observed_at": "2026-12-23T09:00:00Z",
+    "citation": "supplier:Tagus Rooms Sandbox / rate snapshot 2026-12-23",
+    "attributes": {
+      "refundable": true,
+      "step_free_access": true
+    }
+  },
+  {
+    "offer_key": "LIS-RAL-001",
+    "kind": "rail",
+    "supplier": "Iberia Rail Sandbox",
+    "supplier_ref": "IR-LIS-OPO-5",
+    "label": "Lisbon to Porto rail, return",
+    "location": "Lisbon",
+    "price_minor": 9800,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T07:30:00Z",
+    "citation": "supplier:Iberia Rail Sandbox / timetable snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true
+    }
+  },
+  {
+    "offer_key": "TYO-FLT-001",
+    "kind": "flight",
+    "supplier": "SkyLine Sandbox",
+    "supplier_ref": "SL-TYO-300",
+    "label": "Direct flight Tokyo (HND) return, economy",
+    "location": "Tokyo",
+    "price_minor": 89000,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "citation": "supplier:SkyLine Sandbox / fare snapshot 2026-12-24",
+    "attributes": {
+      "refundable": false,
+      "stops": 0
+    }
+  },
+  {
+    "offer_key": "TYO-FLT-002",
+    "kind": "flight",
+    "supplier": "AtlasAir Sandbox",
+    "supplier_ref": "AA-TYO-410",
+    "label": "Flexible one-stop Tokyo return",
+    "location": "Tokyo",
+    "price_minor": 64500,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "citation": "supplier:AtlasAir Sandbox / fare snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true,
+      "stops": 1
+    }
+  },
+  {
+    "offer_key": "TYO-HTL-001",
+    "kind": "hotel",
+    "supplier": "Harbour Stays Sandbox",
+    "supplier_ref": "HS-TYO-HTL-2",
+    "label": "Shinjuku hotel, 5 nights, step-free rooms",
+    "location": "Tokyo",
+    "price_minor": 68000,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T09:00:00Z",
+    "citation": "supplier:Harbour Stays Sandbox / rate snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true,
+      "step_free_access": true
+    }
+  },
+  {
+    "offer_key": "TYO-HTL-002",
+    "kind": "hotel",
+    "supplier": "Tagus Rooms Sandbox",
+    "supplier_ref": "TR-TYO-HTL-8",
+    "label": "Ginza compact hotel, 5 nights",
+    "location": "Tokyo",
+    "price_minor": 41000,
+    "currency": "EUR",
+    "observed_at": "2026-12-22T09:00:00Z",
+    "citation": "supplier:Tagus Rooms Sandbox / rate snapshot 2026-12-22",
+    "attributes": {
+      "refundable": false,
+      "step_free_access": false
+    }
+  },
+  {
+    "offer_key": "TYO-RAL-001",
+    "kind": "rail",
+    "supplier": "Japan Rail Sandbox",
+    "supplier_ref": "JR-TYO-KYO-1",
+    "label": "Tokyo to Kyoto shinkansen, return",
+    "location": "Tokyo",
+    "price_minor": 27000,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T07:00:00Z",
+    "citation": "supplier:Japan Rail Sandbox / timetable snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true
+    }
+  },
+  {
+    "offer_key": "BER-FLT-001",
+    "kind": "flight",
+    "supplier": "AtlasAir Sandbox",
+    "supplier_ref": "AA-BER-510",
+    "label": "Direct flight Berlin (BER) return",
+    "location": "Berlin",
+    "price_minor": 31500,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "citation": "supplier:AtlasAir Sandbox / fare snapshot 2026-12-24",
+    "attributes": {
+      "refundable": false,
+      "stops": 0
+    }
+  },
+  {
+    "offer_key": "BER-FLT-002",
+    "kind": "flight",
+    "supplier": "SkyLine Sandbox",
+    "supplier_ref": "SL-BER-511",
+    "label": "Refundable direct Berlin return",
+    "location": "Berlin",
+    "price_minor": 52800,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "citation": "supplier:SkyLine Sandbox / fare snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true,
+      "stops": 0
+    }
+  },
+  {
+    "offer_key": "BER-HTL-001",
+    "kind": "hotel",
+    "supplier": "Harbour Stays Sandbox",
+    "supplier_ref": "HS-BER-HTL-4",
+    "label": "Mitte hotel, 3 nights",
+    "location": "Berlin",
+    "price_minor": 27500,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T09:00:00Z",
+    "citation": "supplier:Harbour Stays Sandbox / rate snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true,
+      "step_free_access": true
+    }
+  },
+  {
+    "offer_key": "BER-HTL-002",
+    "kind": "hotel",
+    "supplier": "Tagus Rooms Sandbox",
+    "supplier_ref": "TR-BER-HTL-6",
+    "label": "Kreuzberg apartment hotel, 3 nights",
+    "location": "Berlin",
+    "price_minor": 21000,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T09:00:00Z",
+    "citation": "supplier:Tagus Rooms Sandbox / rate snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true,
+      "step_free_access": false
+    }
+  },
+  {
+    "offer_key": "BER-RAL-001",
+    "kind": "rail",
+    "supplier": "DB Sandbox",
+    "supplier_ref": "DB-BER-MUC-2",
+    "label": "Berlin to Munich rail, return",
+    "location": "Berlin",
+    "price_minor": 18900,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T07:00:00Z",
+    "citation": "supplier:DB Sandbox / timetable snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true
+    }
+  },
+  {
+    "offer_key": "BER-HTL-003",
+    "kind": "hotel",
+    "supplier": "Harbour Stays Sandbox",
+    "supplier_ref": "HS-BER-HTL-5",
+    "label": "Friedrichshain hotel, 3 nights, refundable",
+    "location": "Berlin",
+    "price_minor": 24900,
+    "currency": "EUR",
+    "observed_at": "2026-12-24T09:00:00Z",
+    "citation": "supplier:Harbour Stays Sandbox / rate snapshot 2026-12-24",
+    "attributes": {
+      "refundable": true,
+      "step_free_access": true
+    }
+  }
+]

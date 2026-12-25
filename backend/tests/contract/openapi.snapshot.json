@@ -1,0 +1,265 @@
+{
+  "GET /healthz": {
+    "responses": [
+      "200"
+    ],
+    "summary": "Liveness probe"
+  },
+  "GET /metrics": {
+    "responses": [
+      "200",
+      "404"
+    ],
+    "summary": "Prometheus metrics (FEATURE_PUBLIC_METRICS, or METRICS_TOKEN as bearer; otherwise 404)"
+  },
+  "GET /readyz": {
+    "responses": [
+      "200",
+      "503"
+    ],
+    "summary": "Readiness probe (checks PostgreSQL)"
+  },
+  "GET /v1/approvals": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "List approvals in the caller's tenant"
+  },
+  "GET /v1/audit": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "422"
+    ],
+    "summary": "Tenant audit log (supervisor only)"
+  },
+  "GET /v1/ingestion/runs": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "422"
+    ],
+    "summary": "List ingestion runs"
+  },
+  "GET /v1/knowledge/search": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "422"
+    ],
+    "summary": "Search ingested documents (cited, untrusted data)"
+  },
+  "GET /v1/me": {
+    "responses": [
+      "200",
+      "401"
+    ],
+    "summary": "Return the caller's identity, role and tenant"
+  },
+  "GET /v1/metrics/summary": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "422"
+    ],
+    "summary": "Operational counters for the caller's tenant"
+  },
+  "GET /v1/operations": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "List booking operations in the caller's tenant"
+  },
+  "GET /v1/operations/{operation_id}": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Get one operation"
+  },
+  "GET /v1/platform/features": {
+    "responses": [
+      "200"
+    ],
+    "summary": "Feature flag states (no authentication; no secret values)"
+  },
+  "GET /v1/supplier-events": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "List ingested supplier events"
+  },
+  "GET /v1/trips": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "List trips visible to the caller"
+  },
+  "GET /v1/trips/{trip_id}": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Get one trip (404 when not visible to the caller)"
+  },
+  "GET /v1/trips/{trip_id}/timeline": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Traveller timeline: transitions, decisions and audit events"
+  },
+  "POST /v1/auth/dev-token": {
+    "responses": [
+      "200",
+      "404",
+      "422"
+    ],
+    "summary": "Issue a demo token for a fixture persona"
+  },
+  "POST /v1/ingestion/runs": {
+    "responses": [
+      "201",
+      "401",
+      "403",
+      "422"
+    ],
+    "summary": "Run the document ingestion pipeline (supervisor only)"
+  },
+  "POST /v1/operations/{operation_id}/approve": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Approve a proposed operation and receive a single-use approval token"
+  },
+  "POST /v1/operations/{operation_id}/cancel-request": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Propose cancellation of a succeeded booking (creates a PROPOSED cancel operation)"
+  },
+  "POST /v1/operations/{operation_id}/execute": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Execute an approved operation with its single-use approval token"
+  },
+  "POST /v1/operations/{operation_id}/reconcile": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Resolve an unknown-outcome operation against the supplier ledger"
+  },
+  "POST /v1/operations/{operation_id}/refund-request": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Propose a refund of a succeeded booking (FEATURE_REFUND_EXECUTION only; 404 when OFF)"
+  },
+  "POST /v1/supplier-events": {
+    "responses": [
+      "200",
+      "201",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Ingest a supplier or weather event (supervisor only, idempotent on external_event_id)"
+  },
+  "POST /v1/trips/plan": {
+    "responses": [
+      "201",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Create a trip request and run intake, retrieval, planning and policy checks"
+  },
+  "POST /v1/trips/{trip_id}/disruptions/{event_id}/proposals": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Assess impact of an event on a trip and propose alternatives (approval still required)"
+  },
+  "POST /v1/trips/{trip_id}/options/{option_id}/select": {
+    "responses": [
+      "200",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422"
+    ],
+    "summary": "Select an option; creates a PROPOSED booking awaiting approval"
+  }
+}

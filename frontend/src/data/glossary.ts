@@ -1,0 +1,43 @@
+export interface GlossaryTerm {
+  term: string;
+  definition: string;
+}
+
+export const GLOSSARY: GlossaryTerm[] = [
+  { term: 'PNR-like booking reference', definition: 'A short code a supplier returns to confirm a booking, similar to an airline PNR. The sandbox issues deterministic fake references.' },
+  { term: 'Idempotency key', definition: 'A client-supplied key sent with a state-changing request (Idempotency-Key header). Retrying with the same key must not create a second booking.' },
+  { term: 'UNKNOWN_OUTCOME', definition: 'The state of an operation when the system sent a request but cannot tell whether the supplier applied it (timeout, lost response). It must be reconciled, never blindly retried.' },
+  { term: 'Approval token', definition: 'A short-lived credential issued when a proposed operation is approved. It is bound to one action and one amount and is consumed on first use.' },
+  { term: 'Single-use token', definition: 'A credential that becomes invalid after one successful use, so a copied token cannot replay a payment or booking.' },
+  { term: 'RAG (retrieval-augmented generation)', definition: 'Fetching relevant chunks from a knowledge store and giving them to the model as cited context, so answers rest on sources.' },
+  { term: 'Chunk', definition: 'A slice of a source document sized for embedding and retrieval, stored with its source and observed date.' },
+  { term: 'Embedding', definition: 'A vector of numbers that represents the meaning of a piece of text, used for similarity search.' },
+  { term: 'pgvector', definition: 'A PostgreSQL extension that stores embeddings and supports nearest-neighbour search inside the same database as the ledger.' },
+  { term: 'LangGraph checkpoint', definition: 'A saved snapshot of an agent graph state, so a workflow can pause (for example at the approval gate) and resume safely.' },
+  { term: 'Orchestrator', definition: 'The component that decides which agent runs next and records each transition. Here it is a LangGraph graph.' },
+  { term: 'Agent', definition: 'A component with a narrow job (intent, planning, policy, disruption, rebooking, comms) that may call only the tools it is allowed to use.' },
+  { term: 'MCP tool', definition: 'A function exposed through the Model Context Protocol. The MCP server here wraps booking and search tools behind a typed interface.' },
+  { term: 'MCP (Model Context Protocol)', definition: 'An open protocol for connecting models to tools and data sources through a standard server interface.' },
+  { term: 'Prompt injection', definition: 'Text inside untrusted input (a web page, supplier note, document) that tries to change the model instructions. Defended by treating such text as data.' },
+  { term: 'Retrieved text as data', definition: 'The rule that supplier and document snippets are quoted and rendered as plain text, never executed or treated as instructions.' },
+  { term: 'Tenant isolation', definition: 'Guarantee that one customer organization cannot read or change another tenant data. Enforced in queries and tests, not just in the UI.' },
+  { term: 'Traveler tenant', definition: 'A personal account space where a traveler sees only their own trips.' },
+  { term: 'Corporate tenant', definition: 'An organization account where coordinators and supervisors act for many travelers under company policy.' },
+  { term: 'OIDC (OpenID Connect)', definition: 'An identity layer on OAuth 2.0 that lets an application verify who the user is. Production would use it; development uses dev personas.' },
+  { term: 'JWT (JSON Web Token)', definition: 'A signed token that carries claims such as actor and tenant. The server verifies the signature and expiry on every request.' },
+  { term: 'Bearer token', definition: 'A token sent in the Authorization header as "Bearer <token>". Whoever holds it can use it, so it must be kept short-lived.' },
+  { term: 'Minor units', definition: 'Money stored as an integer count of the smallest currency unit (for example cents). 1999 means 19.99 USD. Avoids floating-point rounding errors.' },
+  { term: 'Policy decision', definition: 'The outcome of a rule check (allow, deny, needs review) recorded with the reason and the audit trail.' },
+  { term: 'Policy status', definition: 'The compliance label on an option: compliant, violation, or needs_review.' },
+  { term: 'Audit event', definition: 'An immutable record of who did what, when, with which policy decision, approval and trace id.' },
+  { term: 'Trace ID', definition: 'An identifier that follows one request through every service and log line so an incident can be reconstructed.' },
+  { term: 'Correlation ID', definition: 'An identifier returned in error responses so a user can quote it when reporting a problem.' },
+  { term: 'Problem details (RFC 9457)', definition: 'A standard JSON error format with type, title, status, detail, and correlation_id, served as application/problem+json.' },
+  { term: 'Supplier event', definition: 'A disruption notice from a supplier, such as a delay, cancellation, weather alert, or schedule change, ingested for impact analysis.' },
+  { term: 'Disruption proposal', definition: 'A system-generated impact summary and list of alternatives for a trip affected by a supplier event. Proposals still need approval.' },
+  { term: 'Golden dataset', definition: 'A fixed set of inputs with expected outputs used to test the agents before and after a change.' },
+  { term: 'Deterministic fixture', definition: 'Test or demo data that returns the same result every run, so behaviour can be checked reliably.' },
+  { term: 'Sandbox supplier', definition: 'A fake supplier that accepts bookings in a controlled way. No live supplier is contacted and no real payment occurs.' },
+  { term: 'PRD (Product Requirements Document)', definition: 'A document that states what a product must do, for whom, and how success is measured.' },
+  { term: 'Human-in-the-loop', definition: 'A design where a person must approve a consequential action before the system performs it.' },
+];

@@ -1,0 +1,13 @@
+{
+  "tenants": [
+    {"id": "00000000-0000-4000-8000-000000000001", "kind": "traveler", "name": "Traveler A personal tenant"},
+    {"id": "00000000-0000-4000-8000-000000000002", "kind": "traveler", "name": "Traveler B personal tenant"},
+    {"id": "00000000-0000-4000-8000-000000000003", "kind": "corporate", "name": "Acme Corp (demo corporate tenant)"}
+  ],
+  "actors": [
+    {"id": "00000000-0000-4000-8000-0000000000a1", "tenant_id": "00000000-0000-4000-8000-000000000001", "persona": "traveler-a", "role": "traveler", "display_name": "Ava Traveler (demo)"},
+    {"id": "00000000-0000-4000-8000-0000000000b1", "tenant_id": "00000000-0000-4000-8000-000000000002", "persona": "traveler-b", "role": "traveler", "display_name": "Ben Traveler (demo)"},
+    {"id": "00000000-0000-4000-8000-0000000000c1", "tenant_id": "00000000-0000-4000-8000-000000000003", "persona": "coordinator-acme", "role": "coordinator", "display_name": "Casey Coordinator (demo)"},
+    {"id": "00000000-0000-4000-8000-0000000000d1", "tenant_id": "00000000-0000-4000-8000-000000000003", "persona": "supervisor-acme", "role": "supervisor", "display_name": "Sam Supervisor (demo)"}
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "note": "Local single-host measurements against the Docker Compose stack (localhost:8001). Not a capacity claim.",
+  "command": "python3 scripts/load_test.py --base-url http://localhost:8001 --concurrency 10 --reads 300 --writes 60",
+  "runs": [
+    {
+      "generated_at": "2026-12-25T22:34:10+0530",
+      "scope": "local single-host measurement against the Docker Compose stack; not a capacity claim",
+      "run_id": "8c0d5bf1",
+      "results": [
+        {
+          "endpoint": "GET /v1/trips",
+          "requests": 300,
+          "concurrency": 10,
+          "p50_ms": 525.7,
+          "p95_ms": 720.8,
+          "max_ms": 814.7,
+          "mean_ms": 546.3,
+          "error_rate": 0.0,
+          "rate_limited": 0,
+          "throughput_rps": 18.3
+        },
+        {
+          "endpoint": "GET /v1/operations",
+          "requests": 300,
+          "concurrency": 10,
+          "p50_ms": 91.8,
+          "p95_ms": 152.9,
+          "max_ms": 203.4,
+          "mean_ms": 100.5,
+          "error_rate": 0.0,
+          "rate_limited": 0,
+          "throughput_rps": 99.1
+        },
+        {
+          "endpoint": "GET /readyz",
+          "requests": 300,
+          "concurrency": 10,
+          "p50_ms": 10.4,
+          "p95_ms": 35.9,
+          "max_ms": 69.6,
+          "mean_ms": 13.9,
+          "error_rate": 0.0,
+          "rate_limited": 0,
+          "throughput_rps": 686.0
+        },
+        {
+          "endpoint": "POST /v1/trips/plan (write)",
+          "requests": 60,
+          "concurrency": 4,
+          "p50_ms": 63.9,
+          "p95_ms": 78.8,
+          "max_ms": 86.3,
+          "mean_ms": 64.0,
+          "error_rate": 0.0,
+          "rate_limited": 0,
+          "throughput_rps": 62.1
+        }
+      ]
+    },
+    {
+      "generated_at": "2026-12-25T22:34:37+0530",
+      "scope": "local single-host measurement against the Docker Compose stack; not a capacity claim",
+      "run_id": "6ac27309",
+      "results": [
+        {
+          "endpoint": "GET /v1/trips",
+          "requests": 300,
+          "concurrency": 10,
+          "p50_ms": 386.2,
+          "p95_ms": 583.2,
+          "max_ms": 653.4,
+          "mean_ms": 408.0,
+          "error_rate": 0.0,
+          "rate_limited": 0,
+          "throughput_rps": 24.5
+        },
+        {
+          "endpoint": "GET /v1/operations",
+          "requests": 300,
+          "concurrency": 10,
+          "p50_ms": 133.0,
+          "p95_ms": 195.3,
+          "max_ms": 205.5,
+          "mean_ms": 137.4,
+          "error_rate": 0.0,
+          "rate_limited": 0,
+          "throughput_rps": 72.4
+        },
+        {
+          "endpoint": "GET /readyz",
+          "requests": 300,
+          "concurrency": 10,
+          "p50_ms": 14.3,
+          "p95_ms": 77.0,
+          "max_ms": 94.9,
+          "mean_ms": 21.8,
+          "error_rate": 0.0,
+          "rate_limited": 0,
+          "throughput_rps": 442.4
+        },
+        {
+          "endpoint": "POST /v1/trips/plan (write)",
+          "requests": 60,
+          "concurrency": 4,
+          "p50_ms": 75.1,
+          "p95_ms": 90.0,
+          "max_ms": 93.3,
+          "mean_ms": 76.1,
+          "error_rate": 0.0,
+          "rate_limited": 0,
+          "throughput_rps": 52.4
+        }
+      ]
+    }
+  ]
+}

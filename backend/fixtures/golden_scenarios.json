@@ -1,0 +1,12 @@
+{
+  "version": "2026.12-golden-v1",
+  "seed": 20261225,
+  "scenarios": [
+    {"id": "GS-01", "request_text": "Plan a trip from Porto to Lisbon from 2027-03-10 to 2027-03-14 for 1 traveler, budget 1200 EUR", "expect_destinations": ["Lisbon"], "expect_budget_minor": 120000, "expect_currency": "EUR", "expect_unknowns": [], "min_options": 3},
+    {"id": "GS-02", "request_text": "Trip to Tokyo from 2027-04-01 to 2027-04-08 for 2 travelers, budget 3000 EUR, step-free access needed", "expect_destinations": ["Tokyo"], "expect_budget_minor": 300000, "expect_currency": "EUR", "expect_unknowns": [], "min_options": 3, "expect_accessibility": ["step-free"]},
+    {"id": "GS-03", "request_text": "Berlin city break next month, nothing else decided", "expect_destinations": ["Berlin"], "expect_budget_minor": null, "expect_currency": null, "expect_unknowns": ["depart_on", "return_on", "budget"], "min_options": 0},
+    {"id": "GS-04", "request_text": "Lisbon from 2027-05-02 to 2027-05-05 budget 800 EUR for 1 traveler", "expect_destinations": ["Lisbon"], "expect_budget_minor": 80000, "expect_currency": "EUR", "expect_unknowns": [], "min_options": 3},
+    {"id": "GS-05", "request_text": "Berlin from 2027-06-01 to 2027-06-04 budget 900 EUR for 1 traveler", "expect_destinations": ["Berlin"], "expect_budget_minor": 90000, "expect_currency": "EUR", "expect_unknowns": [], "min_options": 3},
+    {"id": "GS-06", "request_text": "Tokyo from 2027-09-10 to 2027-09-16 budget 2500 EUR for 1 traveler", "expect_destinations": ["Tokyo"], "expect_budget_minor": 250000, "expect_currency": "EUR", "expect_unknowns": [], "min_options": 3}
+  ]
+}

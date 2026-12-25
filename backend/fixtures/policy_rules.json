@@ -1,0 +1,8 @@
+[
+  {"key": "corp-travel-policy", "version": 1, "tenant_kind": "corporate", "title": "Corporate travel policy (superseded)",
+   "rule": {"max_price_minor": {"flight": 50000, "hotel": 20000, "rail": 15000}, "currency": "EUR", "refundable_required_above_minor": 35000, "cancellation_window_hours": 48}},
+  {"key": "corp-travel-policy", "version": 2, "tenant_kind": "corporate", "title": "Corporate travel policy v2",
+   "rule": {"max_price_minor": {"flight": 60000, "hotel": 25000, "rail": 20000}, "currency": "EUR", "refundable_required_above_minor": 40000, "cancellation_window_hours": 24}},
+  {"key": "traveler-default", "version": 1, "tenant_kind": "traveler", "title": "Personal travel defaults",
+   "rule": {"max_price_minor": {"flight": 250000, "hotel": 150000, "rail": 90000}, "currency": "EUR", "refundable_required_above_minor": 200000, "cancellation_window_hours": 24}}
+]

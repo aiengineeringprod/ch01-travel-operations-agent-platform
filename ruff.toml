@@ -1,0 +1,12 @@
+# Lint configuration for the Python code (backend, mcp_server, scripts). Run: ruff check backend mcp_server scripts
+target-version = "py312"
+line-length = 160
+extend-exclude = ["frontend", "docs", "deploy"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC"]
+# E501: long lines are allowed. UP046: Pydantic generic models (Page[T]) use Generic on purpose.
+ignore = ["E501", "UP046"]
+
+[lint.per-file-ignores]
+"backend/alembic/versions/*" = ["E", "W", "I", "UP"]
